@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self';"
+    />
+    <title>Codex Pet Recorder Director</title>
+    <link rel="stylesheet" href="./control.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Codex Pet Recorder</h1>
+          <p id="pet-description">Desktop animation director</p>
+        </div>
+        <div class="status-pill" id="playback-status">Playing</div>
+      </header>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>动作</h2>
+          <span id="current-action">idle</span>
+        </div>
+        <div class="action-grid" id="action-grid"></div>
+      </section>
+
+      <section class="panel compact">
+        <div class="transport-row">
+          <button class="control-button" id="previous-frame" type="button">上一帧</button>
+          <button class="control-button primary" id="toggle-playing" type="button">暂停</button>
+          <button class="control-button" id="next-frame" type="button">下一帧</button>
+          <button class="control-button" id="replay" type="button">重播</button>
+        </div>
+        <label class="toggle-row">
+          <input id="loop" type="checkbox" />
+          <span>循环播放</span>
+        </label>
+        <label class="toggle-row">
+          <input id="click-through" type="checkbox" />
+          <span>Click-through 录制模式</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="range-row">
+          <label for="speed">速度</label>
+          <output id="speed-output">1.00x</output>
+        </div>
+        <input id="speed" type="range" min="0.25" max="4" step="0.05" />
+
+        <div class="range-row">
+          <label for="scale">缩放</label>
+          <output id="scale-output">2.00x</output>
+        </div>
+        <input id="scale" type="range" min="0.2" max="2" step="0.05" />
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>位置</h2>
+        </div>
+        <div class="position-grid">
+          <button class="control-button" data-position="center" type="button">居中</button>
+          <button class="control-button" data-position="bottom-left" type="button">左下</button>
+          <button class="control-button" data-position="bottom-right" type="button">右下</button>
+          <button class="control-button" data-position="near-mouse" type="button">靠近鼠标</button>
+        </div>
+      </section>
+    </main>
+    <script src="./controlRenderer.js"></script>
+  </body>
+</html>

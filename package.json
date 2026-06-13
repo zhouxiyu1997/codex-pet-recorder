@@ -1,0 +1,15 @@
+{
+  "name": "codex-pet-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recording director for local Codex pet spritesheets.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "validate": "node scripts/validate.js"
+  },
+  "dependencies": {
+    "electron": "^42.3.0"
+  }
+}
